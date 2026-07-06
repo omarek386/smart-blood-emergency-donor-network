@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "408340083043",
+    "project_id": "smart-blood-donor-networ-83ce1",
+    "storage_bucket": "smart-blood-donor-networ-83ce1.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:408340083043:android:261166d2786712fb012356",
+        "android_client_info": {
+          "package_name": "com.example.smart_blood_donor_app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCmYCdITpMbmo1D1GRREhFQwMU-99gOmMY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
