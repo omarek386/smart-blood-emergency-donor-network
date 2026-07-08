@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
-import 'package:geolocator/geolocator.dart';
 import '../../../../core/theme/app_theme.dart';
+import '../../../../core/utils/location_helper.dart';
 import '../../../../core/widgets/custom_button.dart';
 import '../../../../core/widgets/glassmorphic_container.dart';
 import '../../../auth/presentation/providers/auth_provider.dart';
@@ -40,37 +40,37 @@ class _CreateRequestScreenState extends State<CreateRequestScreen> {
 
   Future<void> _getHospitalLocation() async {
     setState(() => _isLoadingLocation = true);
-    try {
-      LocationPermission permission = await Geolocator.checkPermission();
-      if (permission == LocationPermission.denied) {
-        permission = await Geolocator.requestPermission();
-      }
-      
-      if (permission == LocationPermission.whileInUse || permission == LocationPermission.always) {
-        Position position = await Geolocator.getCurrentPosition(
-          desiredAccuracy: LocationAccuracy.high,
-        );
-        setState(() {
-          _latitude = position.latitude;
-          _longitude = position.longitude;
-        });
-        if (mounted) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(content: Text('Hospital GPS location attached!'), backgroundColor: Colors.green),
-          );
-        }
-      } else {
-        throw Exception('Location permission denied.');
-      }
-    } catch (e) {
+    await Future.delayed(const Duration(milliseconds: 300));
+    final hospitalNameText = _hospitalNameController.text.trim();
+    final addressText = _hospitalAddressController.text.trim();
+    
+    if (hospitalNameText.isEmpty && addressText.isEmpty) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Could not fetch location: $e. Using default coordinates.'), backgroundColor: Colors.orange),
+          const SnackBar(content: Text('Please enter hospital name or address first.'), backgroundColor: Colors.orange),
         );
       }
-    } finally {
       setState(() => _isLoadingLocation = false);
+      return;
     }
+
+    String query = hospitalNameText.isNotEmpty ? hospitalNameText : addressText;
+    final coords = LocationHelper.getCoordinates(query);
+    
+    setState(() {
+      _latitude = coords[0];
+      _longitude = coords[1];
+    });
+
+    if (mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text('Hospital location resolved (${_latitude.toStringAsFixed(4)}, ${_longitude.toStringAsFixed(4)})'), 
+          backgroundColor: Colors.green,
+        ),
+      );
+    }
+    setState(() => _isLoadingLocation = false);
   }
 
   Future<void> _submit() async {
@@ -225,13 +225,13 @@ class _CreateRequestScreenState extends State<CreateRequestScreen> {
                           ),
                           child: Row(
                             children: [
-                              const Icon(Icons.gps_fixed, color: AppTheme.primaryRed),
+                              const Icon(Icons.map_outlined, color: AppTheme.primaryRed),
                               const SizedBox(width: 12),
                               Expanded(
                                 child: Text(
                                   _isLoadingLocation 
-                                      ? 'Capturing GPS...' 
-                                      : 'Capture Hospital GPS (${_latitude.toStringAsFixed(4)}, ${_longitude.toStringAsFixed(4)})',
+                                      ? 'Resolving location...' 
+                                      : 'Resolve Hospital GPS (${_latitude.toStringAsFixed(4)}, ${_longitude.toStringAsFixed(4)})',
                                   style: TextStyle(fontSize: 14, color: isDark ? Colors.white70 : Colors.black87),
                                 ),
                               ),

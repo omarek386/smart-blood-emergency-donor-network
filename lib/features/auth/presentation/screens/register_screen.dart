@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:geolocator/geolocator.dart';
 import 'package:provider/provider.dart';
+import '../../../../core/utils/location_helper.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../../../../core/widgets/custom_button.dart';
 import '../../../../core/widgets/glassmorphic_container.dart';
@@ -47,37 +47,33 @@ class _RegisterScreenState extends State<RegisterScreen> {
 
   Future<void> _getUserLocation() async {
     setState(() => _isLoadingLocation = true);
-    try {
-      LocationPermission permission = await Geolocator.checkPermission();
-      if (permission == LocationPermission.denied) {
-        permission = await Geolocator.requestPermission();
-      }
-      
-      if (permission == LocationPermission.whileInUse || permission == LocationPermission.always) {
-        Position position = await Geolocator.getCurrentPosition(
-          desiredAccuracy: LocationAccuracy.high,
-        );
-        setState(() {
-          _latitude = position.latitude;
-          _longitude = position.longitude;
-        });
-        if (mounted) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(content: Text('GPS Coordinates captured successfully!'), backgroundColor: Colors.green),
-          );
-        }
-      } else {
-        throw Exception('Location permission denied.');
-      }
-    } catch (e) {
+    await Future.delayed(const Duration(milliseconds: 300));
+    final cityText = _cityController.text.trim();
+    if (cityText.isEmpty) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text('Could not fetch location: $e. Using default coordinates.'), backgroundColor: Colors.orange),
+          const SnackBar(content: Text('Please enter your city first.'), backgroundColor: Colors.orange),
         );
       }
-    } finally {
       setState(() => _isLoadingLocation = false);
+      return;
     }
+
+    final coords = LocationHelper.getCoordinates(cityText);
+    setState(() {
+      _latitude = coords[0];
+      _longitude = coords[1];
+    });
+
+    if (mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text('Location resolved for $cityText (${_latitude.toStringAsFixed(4)}, ${_longitude.toStringAsFixed(4)})'), 
+          backgroundColor: Colors.green,
+        ),
+      );
+    }
+    setState(() => _isLoadingLocation = false);
   }
 
   Future<void> _submit() async {
@@ -280,13 +276,13 @@ class _RegisterScreenState extends State<RegisterScreen> {
                               ),
                               child: Row(
                                 children: [
-                                  Icon(Icons.my_location, color: AppTheme.primaryRed),
+                                  const Icon(Icons.map_outlined, color: AppTheme.primaryRed),
                                   const SizedBox(width: 12),
                                   Expanded(
                                     child: Text(
                                       _isLoadingLocation 
-                                          ? 'Fetching location...' 
-                                          : 'Pin GPS Location (${_latitude.toStringAsFixed(4)}, ${_longitude.toStringAsFixed(4)})',
+                                          ? 'Resolving location...' 
+                                          : 'Pin GPS Location from City (${_latitude.toStringAsFixed(4)}, ${_longitude.toStringAsFixed(4)})',
                                       style: TextStyle(fontSize: 14, color: isDark ? Colors.white70 : Colors.black87),
                                     ),
                                   ),
