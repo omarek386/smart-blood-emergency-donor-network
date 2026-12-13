@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 260" width="1200" height="260" role="img" aria-labelledby="banner-title banner-desc">
+  <title id="banner-title">Smart Blood Emergency Donor Network</title>
+  <desc id="banner-desc">RedSaver Network — Flutter application for emergency blood requests, radial donor search, and hospital blood bank directory.</desc>
+
+  <defs>
+    <linearGradient id="bg-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#172836" />
+      <stop offset="55%" stop-color="#21384A" />
+      <stop offset="100%" stop-color="#294860" />
+    </linearGradient>
+
+    <linearGradient id="accent-line" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#21384A" />
+      <stop offset="40%" stop-color="#396685" />
+      <stop offset="100%" stop-color="#79ADAD" />
+    </linearGradient>
+
+    <linearGradient id="drop-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#79ADAD" />
+      <stop offset="100%" stop-color="#396685" />
+    </linearGradient>
+
+    <radialGradient id="soft-glow" cx="84%" cy="35%" r="42%">
+      <stop offset="0%" stop-color="#79ADAD" stop-opacity="0.20" />
+      <stop offset="55%" stop-color="#396685" stop-opacity="0.10" />
+      <stop offset="100%" stop-color="#21384A" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+
+  <!-- Base Container -->
+  <rect x="2" y="2" width="1196" height="256" rx="18" fill="url(#bg-grad)" stroke="#396685" stroke-width="2" />
+  <rect x="2" y="2" width="1196" height="256" rx="18" fill="url(#soft-glow)" />
+
+  <!-- Subtle Right-Side Network Topology Motif -->
+  <g stroke="#396685" stroke-width="1.5" opacity="0.45">
+    <line x1="895" y1="68" x2="985" y2="48" />
+    <line x1="985" y1="48" x2="1095" y2="86" />
+    <line x1="895" y1="68" x2="960" y2="142" />
+    <line x1="960" y1="142" x2="1095" y2="86" />
+    <line x1="960" y1="142" x2="1045" y2="196" />
+    <line x1="1095" y1="86" x2="1142" y2="162" />
+    <line x1="1045" y1="196" x2="1142" y2="162" />
+    <line x1="860" y1="176" x2="960" y2="142" />
+    <line x1="860" y1="176" x2="1045" y2="196" />
+  </g>
+
+  <!-- Network Nodes -->
+  <g>
+    <circle cx="895" cy="68" r="5" fill="#79ADAD" opacity="0.75" />
+    <circle cx="985" cy="48" r="4" fill="#396685" />
+    <circle cx="1095" cy="86" r="7" fill="#79ADAD" opacity="0.9" />
+    <circle cx="1095" cy="86" r="14" fill="none" stroke="#79ADAD" stroke-width="1.2" opacity="0.35" />
+    <circle cx="960" cy="142" r="6" fill="#79ADAD" opacity="0.85" />
+    <circle cx="960" cy="142" r="13" fill="none" stroke="#396685" stroke-width="1.2" opacity="0.6" />
+    <circle cx="1045" cy="196" r="5" fill="#396685" />
+    <circle cx="1142" cy="162" r="4.5" fill="#79ADAD" opacity="0.7" />
+    <circle cx="860" cy="176" r="4" fill="#396685" />
+  </g>
+
+  <!-- Left Emblem Box -->
+  <rect x="52" y="56" width="128" height="128" rx="22" fill="#182A38" stroke="#396685" stroke-width="2" />
+  <circle cx="116" cy="120" r="48" fill="none" stroke="#79ADAD" stroke-width="1.2" stroke-dasharray="4 4" opacity="0.45" />
+
+  <!-- Droplet Emblem -->
+  <path d="M116 74 C116 74 84 112 84 134 C84 152 98.3 166 116 166 C133.7 166 148 152 148 134 C148 112 116 74 116 74 Z" fill="url(#drop-grad)" />
+  <!-- Medical Plus Inside Droplet -->
+  <rect x="111.5" y="117" width="9" height="28" rx="2.5" fill="#21384A" />
+  <rect x="102" y="126.5" width="28" height="9" rx="2.5" fill="#21384A" />
+
+  <!-- Kicker Pill -->
+  <rect x="212" y="56" width="204" height="28" rx="14" fill="#182A38" stroke="#79ADAD" stroke-width="1.2" />
+  <circle cx="229" cy="70" r="4" fill="#79ADAD" />
+  <text x="242" y="74.5" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" letter-spacing="1.4" fill="#79ADAD">REDSAVER NETWORK</text>
+
+  <!-- Main Heading -->
+  <text x="212" y="130" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="36" font-weight="800" fill="#F0F6FC" letter-spacing="-0.4">Smart Blood Emergency Donor Network</text>
+
+  <!-- Subtitle -->
+  <text x="212" y="166" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="17" font-weight="400" fill="#C4D8E2">Flutter emergency blood request dispatch, radial donor search, and hospital directory</text>
+  <text x="212" y="191" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="15" font-weight="400" fill="#79ADAD">Dual-Mode Cloud Firestore &amp; Offline Sandbox Engine  •  Permission-Free Coordinate Matching</text>
+
+  <!-- Bottom Brand Accent Strip -->
+  <rect x="52" y="226" width="1096" height="4" rx="2" fill="url(#accent-line)" />
+</svg>
